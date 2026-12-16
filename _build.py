@@ -2,8 +2,8 @@
 FAV="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111318'/%3E%3Cpath d='M9 22l5-5 4 4 6-8' stroke='%233DDC84' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='13' r='3' fill='%23FF7A1A'/%3E%3C/svg%3E"
 nav=open('_nav.html').read(); foot=open('_foot.html').read(); body=open('_body.html').read()
 foot=foot.replace('<a href="https://priceitkit.com/about/">About</a>','<a href="https://priceitkit.com/">Price It Kit</a> · <a href="https://priceitkit.com/about/">About</a>').replace('https://github.com/mindlabco/priceitkit','https://github.com/mindlabco/copilot-hub')
-t="Copilot Hub: you built the Copilot agent, now get it used"
-d="Free SharePoint pattern for Copilot Studio agent builders: put every agent one click away in a mega menu, catch bad answers, and see real usage per agent. Live demo, 9-step tour and source code."
+t="Agent Concierge: stop asking which Copilot agent to use"
+d="Agent Concierge is a free Copilot Studio agent that points people to the right Copilot agent. Instructions, break-it tests, price and a no-code SharePoint menu."
 CSP=("default-src 'self'; script-src 'self' https://www.clarity.ms https://*.clarity.ms; "
      "style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; "
      "connect-src 'self' https://blog.dodhia.co https://priceitkit.com https://*.clarity.ms; "
@@ -18,8 +18,8 @@ page=f'''<!DOCTYPE html>
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
 <title>{t}</title>
 <meta name="description" content="{d}">
-<meta property="og:title" content="You built the agent. Now get it used.">
-<meta property="og:description" content="A free SharePoint pattern that puts every Copilot agent one click away and shows which ones people use. Live demo and 9-step tour.">
+<meta property="og:title" content="Agent Concierge: one Copilot agent that finds the others">
+<meta property="og:description" content="A free Copilot Studio build that points people to the right agent. Built, broken and priced in public, with a no-code SharePoint menu as a bonus.">
 <meta property="og:image" content="https://hub.priceitkit.com/og.png">
 <meta property="og:url" content="https://hub.priceitkit.com/">
 <meta name="twitter:card" content="summary_large_image">

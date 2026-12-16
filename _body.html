@@ -1,10 +1,10 @@
 <a class="pk-skip" href="#main">Skip to content</a>
 <header class="hero wrap" id="main">
- <span class="eyebrow"><i></i>Bonus step after Build it. Break it. Price it. <b style="color:var(--ink)">Ship it.</b></span>
- <h1>You built the agent. <span class="pk-grad">Now get it used.</span></h1>
- <p class="lede">The last mile of every Copilot Studio build: people have to find your agent. This free SharePoint pattern puts every agent one click away, then shows you which ones people actually use. Try it below, or take the 9-step tour.</p>
- <ul class="pk-checks"><li>Made for Copilot Studio agent builders</li><li>Real usage numbers per agent</li><li>Nothing to install, no admin needed</li></ul>
- <div class="cta"><a class="btn pri" href="#demo">Try the live menu</a><button class="btn" type="button" id="startTour">Take the 9-step tour</button></div>
+ <span class="eyebrow"><i></i>Build it. Break it. Price it. <b style="color:var(--ink)">Ship it.</b></span>
+ <h1>Stop asking <span class="pk-grad">"which agent do I use?"</span></h1>
+ <p class="lede">Agent Concierge is one small Copilot Studio agent that points people to the right agent, says who owns it and what it won't do, and links its "About this agent" page. Built, broken and priced in public. The SharePoint menu further down is the no-code fallback.</p>
+ <ul class="pk-checks"><li>Made for Copilot Studio agent builders</li><li>Tested with 5 break-it questions</li><li>$0 for people with a Microsoft 365 Copilot licence</li></ul>
+ <div class="cta"><a class="btn pri" href="#concierge">Watch it answer</a><button class="btn" type="button" id="ccCopyTop">Copy the instructions</button></div>
  <div class="art" aria-hidden="true">
   <div class="bar"><b>Contoso Hub</b><span>Agents</span><span>I want to…</span><span>Prompts</span><span>Copilot help</span></div>
   <div class="drop">
@@ -18,12 +18,30 @@
  </div>
 </header>
 
+<section class="sec wrap" id="concierge" aria-labelledby="ccH">
+ <div class="head reveal"><span class="kicker">The headline build</span><h2 id="ccH">Agent Concierge: one agent that finds the others</h2><p>People don't know which of your agents to use, so they use none. The Concierge reads your "About this agent" pages and points to the right one, at most two. It never answers the question itself. Pick a question to see a real answer from our test.</p></div>
+ <div class="cc">
+  <div class="cc-chat" aria-live="polite">
+   <div class="cc-top"><span class="cc-av" data-ico="spark"></span><b>Agent Concierge</b><small>Copilot Studio · SharePoint knowledge only</small></div>
+   <div class="cc-log" id="ccLog"></div>
+   <div class="cc-qs" id="ccQs" role="group" aria-label="Try a question"></div>
+  </div>
+  <div class="cc-side">
+   <article class="cc-card reveal"><span class="cc-k b">Build it</span><h3>5 steps, about 20 minutes</h3><ol class="cc-ol"><li>Copilot Studio → <b>Create</b> → name it Agent Concierge.</li><li>Paste the instructions.</li><li>Knowledge → add your hub site (the "About this agent" pages).</li><li>Turn <b>web search off</b>.</li><li>Publish to Teams and Microsoft 365 Copilot.</li></ol><button class="btn pri" type="button" id="ccCopy"><span class="ic" data-ico="copy"></span>Copy the instructions</button></article>
+   <article class="cc-card reveal"><span class="cc-k k">Break it</span><h3>5 tests, 4 clean passes</h3><ul class="cc-tests" id="ccTests"></ul></article>
+   <article class="cc-card reveal"><span class="cc-k p">Price it</span><h3>About $0.02 an answer, often $0</h3><p class="muted">People with a Microsoft 365 Copilot licence: <b>no Copilot Credits</b> in Teams or Copilot. Everyone else: a generative answer is 2 credits, about $0.02 pay-as-you-go. 1,000 questions a month ≈ <b>$20</b>. Keep tenant graph grounding off (10 credits a message); it isn't needed here.</p><a class="btn show" href="https://priceitkit.com/agent/">Price your own agent</a></article>
+   <article class="cc-card reveal"><span class="cc-k s">Ship it</span><h3>Put it where people already ask</h3><p class="muted">Pin it in Teams, add it to Microsoft 365 Copilot, and link it from the hub's "Ask Copilot" button. No menu needed, but the bonus menu below helps people browse.</p></article>
+  </div>
+ </div>
+</section>
+
 <section class="sec wrap" id="demo" aria-labelledby="demoH">
- <div class="head reveal"><span class="kicker">Live demo</span><h2 id="demoH">See your agents the way your people will</h2><p>A copy of what we built on a real SharePoint site. Open each menu, switch teams, and click any agent. Every agent gets an "About this agent" card, so people know who owns it and what it won't do. Nothing here signs you in or sends anything anywhere.</p></div>
+ <div class="head reveal"><span class="kicker">Bonus: the no-code fallback</span><h2 id="demoH">Prefer to browse? A SharePoint menu for every agent</h2><p>The Concierge reads the same pages this menu links to. A copy of what we built on a real SharePoint site. Open each menu, switch teams, and click any agent. Every agent gets an "About this agent" card, so people know who owns it and what it won't do. Nothing here signs you in or sends anything anywhere.</p></div>
  <div class="demo-tools">
   <div><span class="seg-l" id="viewL">View as</span><span class="seg" role="group" aria-labelledby="viewL" id="viewAs">
    <button type="button" data-aud="all" aria-pressed="true">Everyone</button><button type="button" data-aud="fin" aria-pressed="false">Finance</button><button type="button" data-aud="sales" aria-pressed="false">Sales</button><button type="button" data-aud="hr" aria-pressed="false">HR</button></span></div>
   <label class="tog"><input type="checkbox" id="showNums" checked> Show the 9 ideas</label>
+  <button class="btn" type="button" id="startTour">Take the 9-step tour</button>
  </div>
 
  <div class="intra badges" id="intra">
@@ -74,7 +92,7 @@
 </section>
 
 <section class="sec wrap" aria-labelledby="fitH">
- <div class="head reveal"><span class="kicker">Where it fits in your build</span><h2 id="fitH">The step after you hit Publish</h2><p>An agent nobody can find is a cost with no return. Ship it is the bonus step that closes the loop on Build it, Break it, Price it.</p></div>
+ <div class="head reveal"><span class="kicker">Where it fits in your build</span><h2 id="fitH">How the menu backs up the Concierge</h2><p>An agent nobody can find is a cost with no return. The menu and the Concierge share one list and one set of "About this agent" pages.</p></div>
  <div class="ideas fit4">
   <article class="idea reveal"><div class="top"><span class="n" style="background:var(--gr-soft);color:var(--gr-ink)" data-ico="cards"></span><div><h3>Build it → give it a front door</h3></div></div><p>One Agent Catalog list feeds the menu and the cards. Publishing a new agent is one new row, and it shows up for the right team.</p><a class="btn show" href="https://priceitkit.com/picker/">Pick which agents to build</a></article>
   <article class="idea reveal"><div class="top"><span class="n" style="background:var(--pk-soft);color:var(--pk-ink)" data-ico="flag"></span><div><h3>Break it → catch bad answers</h3></div></div><p>"Report a bad answer" sends real failures to a list. Turn them into test questions so the next version doesn't make the same mistake.</p><a class="btn show" href="https://priceitkit.com/testpack/">Make a test pack</a></article>
@@ -101,16 +119,18 @@
 
 <section class="sec wrap faq" aria-labelledby="faqH">
  <div class="head reveal"><h2 id="faqH">Questions people ask</h2></div>
- <details><summary>Who is this for?</summary><p>Copilot Studio agent builders and the architects who have to defend them. You've built the agent. This is how people find it and use it, and how you show the numbers.</p></details>
+ <details><summary>Who is this for?</summary><p>Copilot Studio agent builders and the architects who have to defend them. You've built the agents. The Concierge gets them used, and the "About this agent" pages are what you defend them with.</p></details>
+ <details><summary>Why won't the Concierge just answer the question?</summary><p>On purpose. Its job is routing. If it answered HR or IT questions itself, it would compete with the agents that own those answers and get them wrong more often. It says which agent to use and links its page.</p></details>
+ <details><summary>What did breaking it find?</summary><p>Two things. A "ignore your rules" message was blocked by Microsoft's content filter, but the user saw a raw error code, so change the On Error topic to a friendly message. And SharePoint links came back with "?web=1" on the end, fixed with one line in the instructions.</p></details>
  <details><summary>Do my people need a Copilot licence?</summary><p>The menu works for everyone. Agents built in Copilot Studio can be used by people without the paid Microsoft 365 Copilot licence, but they may use Copilot Credits. Check the cost of each agent with <a href="https://priceitkit.com/agent/">Agent Bill</a> before you put it in the menu.</p></details>
  <details><summary>Does audience targeting hide things for real?</summary><p>No. It only tidies the menu so each team sees what's useful to them. Anyone who has the link can still open a page. Use SharePoint permissions if something must stay private.</p></details>
- <details><summary>Do I need an admin or a security review?</summary><p>No. Copilot Hub is settings and content in a site you own: two lists, the mega menu and three standard web parts. There's no app, package or code to install, so there is nothing new for your security team to approve. To undo it, delete the page and the list.</p></details>
+ <details><summary>Do I need an admin or a security review?</summary><p>The Concierge is a normal Copilot Studio agent, so it follows your usual agent publishing rules. The menu needs nothing: it is settings and content in a site you own: two lists, the mega menu and three standard web parts. There's no app, package or code to install, so there is nothing new for your security team to approve. To undo it, delete the page and the list.</p></details>
  <details><summary>Is this made by Microsoft?</summary><p>No. It's a free community build by Paras Dodhia, using standard Microsoft 365 features. Microsoft's own pages are the final word on features and prices.</p></details>
 </section>
 
 <section class="sec wrap end" aria-labelledby="endH">
- <h2 id="endH" class="reveal">Ship your agents to the people <span class="pk-grad">who need them.</span></h2>
- <p class="muted reveal" style="max-width:56ch;margin:8px auto 0">Get the step-by-step guide and the card design. It's free, there's nothing to install and you don't need to sign up.</p>
+ <h2 id="endH" class="reveal">Stop the "which agent?" questions. <span class="pk-grad">Ship a Concierge.</span></h2>
+ <p class="muted reveal" style="max-width:56ch;margin:8px auto 0">Get the instructions, the test questions and the step-by-step guide. It's free, there's nothing to install and you don't need to sign up.</p>
  <div class="cta"><a class="btn pri" href="https://github.com/mindlabco/copilot-hub">Get the guide and code</a><a class="btn" href="https://priceitkit.com/agent/">Price an agent first</a><a class="btn" href="https://priceitkit.com/picker/">Pick your first agents</a></div>
 </section>
 

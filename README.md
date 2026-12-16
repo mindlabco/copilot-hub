@@ -1,10 +1,23 @@
-# Copilot Hub
+# Agent Concierge (+ Copilot Hub)
 
-A free, clickable demo of a SharePoint mega menu that puts every Microsoft 365 Copilot agent one click away. Live at https://hub.priceitkit.com
+**Agent Concierge** is one small Copilot Studio agent that points people to the right Copilot agent. It reads your "About this agent" pages, recommends at most two, links their pages, and never answers the question itself. Live demo at https://hub.priceitkit.com
+
+| Step | What we did |
+|---|---|
+| Build it | Copilot Studio agent, SharePoint knowledge only, web search off. Instructions on the site and in the guide. |
+| Break it | 5 test questions, 4 clean passes. The "ignore your rules" test was blocked but showed a raw error: fix the On Error topic. |
+| Price it | No Copilot Credits for people with a Microsoft 365 Copilot licence. Otherwise 2 credits (about $0.02) per answer. |
+| Ship it | Teams, Microsoft 365 Copilot, and the hub's Ask Copilot button. |
+
+Set-up guide: `Agent Concierge Setup Guide.docx`.
+
+## Bonus: Copilot Hub, the no-code SharePoint menu
+
+A clickable demo of a SharePoint mega menu that puts every agent one click away, for people who prefer to browse.
 
 Part of [Price It Kit](https://priceitkit.com) by Paras Dodhia.
 
-## The 9 ideas
+### The 9 ideas
 
 | # | Idea | Needs |
 |---|---|---|
