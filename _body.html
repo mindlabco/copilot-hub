@@ -3,7 +3,7 @@
  <span class="eyebrow"><i></i>Build it. Break it. Price it. <b style="color:var(--ink)">Ship it.</b></span>
  <h1>You built the agent. <span class="pk-grad">Now get it used.</span></h1>
  <p class="lede">The last mile of every Copilot Studio build: people have to find your agent. This free SharePoint pattern puts every agent one click away, then shows you which ones people actually use. Try it below, or take the 9-step tour.</p>
- <ul class="pk-checks"><li>Made for Copilot Studio agent builders</li><li>Real usage numbers per agent</li><li>6 of 9 ideas need no code</li></ul>
+ <ul class="pk-checks"><li>Made for Copilot Studio agent builders</li><li>Real usage numbers per agent</li><li>Nothing to install, no admin needed</li></ul>
  <div class="cta"><a class="btn pri" href="#demo">Try the live menu</a><button class="btn" type="button" id="startTour">Take the 9-step tour</button></div>
  <div class="art" aria-hidden="true">
   <div class="bar"><b>Contoso Hub</b><span>Agents</span><span>I want to…</span><span>Prompts</span><span>Copilot help</span></div>
@@ -47,10 +47,10 @@
    <div class="mega" id="m-help" role="region" aria-label="Copilot help"><div class="cols" id="helpCols"></div></div>
   </nav>
   <div class="spfx" id="spfx">
-   <p class="sec-l">Custom header (SPFx)</p>
-   <form class="ask" id="askForm"><span class="spark" data-ico="spark"></span><label class="sr" for="askIn" style="position:absolute;left:-9999px">Ask Copilot</label><input id="askIn" placeholder="Ask Copilot anything… e.g. summarize the travel policy" autocomplete="off"><button type="submit">Ask Copilot</button></form>
+   <p class="sec-l">Home page: standard SharePoint web parts</p>
+   <div class="ask" id="askForm"><span class="spark" data-ico="spark"></span><span class="ask-t">Got a question? Ask Copilot, or use the Copilot button on this site to ask about its pages.</span><button type="button" id="askBtn">Ask Copilot</button></div>
    <div><div class="cards" id="cards"></div></div>
-   <div class="pop" id="pop"><h4>Popular this week <small>clicks in the last 7 days</small></h4><div id="popRows"></div></div>
+   <div class="pop" id="pop"><h4>Popular this week <small>most viewed agent pages</small></h4><div id="popRows"></div></div>
   </div>
  </div>
 </section>
@@ -62,14 +62,8 @@
    <div id="mkRows" class="mk-rows"></div>
    <div class="mk-act"><button class="btn" type="button" id="mkAdd"><span class="ic" data-ico="plus"></span>Add an agent</button><button class="btn" type="button" id="mkEx">Use the example</button><button class="btn" type="button" id="mkShow">See it in the demo</button></div>
   </div></div>
-  <div class="mk-step"><span class="mk-n">2</span><div class="mk-b"><h3>Download your kit</h3><p class="muted">The spreadsheet becomes your Agent Catalog list. The header package adds the agent cards, the Ask Copilot box and Popular this week.</p>
-   <div class="mk-perm" role="note"><span class="ic" data-ico="key"></span><div><b>The header package needs special permissions.</b> You can't install it yourself unless you're an admin:
- <ul><li><b>A SharePoint admin</b> (or app catalog owner) must upload the .sppkg to your organization's app catalog and approve it.</li>
- <li><b>A site owner</b> then adds it to the Copilot Hub site.</li>
- <li><b>Everyone who clicks</b> needs permission to add items to the <b>Agent Clicks</b> list, or their clicks won't count. Site members can already do this. Read-only visitors can't until you give them "Add items" on that one list.</li>
- <li>It asks for <b>no extra Microsoft Graph or API permissions</b>. It only reads the Agent Catalog list and adds rows to Agent Clicks on that site.</li></ul>
- Ideas 1 to 6 need none of this. A site owner can do them today.</div></div>
-<div class="mk-act"><button class="btn pri" type="button" id="mkCsv"><span class="ic" data-ico="list"></span>Agent Catalog (CSV)</button><a class="btn" href="https://github.com/mindlabco/copilot-hub/raw/main/spfx/copilot-hub-header.sppkg"><span class="ic" data-ico="cards"></span>Header package (.sppkg)</a></div>
+  <div class="mk-step"><span class="mk-n">2</span><div class="mk-b"><h3>Download your kit</h3><p class="muted">The spreadsheet becomes your Agent Catalog list. The card design turns that list into the agent cards on your home page. <b>Nothing to install and no admin needed:</b> a site owner can do all of it.</p>
+   <div class="mk-act"><button class="btn pri" type="button" id="mkCsv"><span class="ic" data-ico="list"></span>Agent Catalog (CSV)</button><button class="btn" type="button" id="mkJson"><span class="ic" data-ico="cards"></span>Copy the card design</button><a class="btn" href="/agent-cards-view.json" download><span class="ic" data-ico="doc"></span>Card design (JSON file)</a></div>
   </div></div>
   <div class="mk-step"><span class="mk-n">3</span><div class="mk-b"><h3>Set it up in SharePoint</h3><p class="muted">Tick each step as you go. Your ticks are saved in this browser.</p>
    <ol class="mk-list" id="mkList"></ol>
@@ -83,38 +77,38 @@
  <div class="ideas">
   <article class="idea reveal"><div class="top"><span class="n" style="background:var(--gr-soft);color:var(--gr-ink)" data-ico="cards"></span><div><h3>Build it → give it a front door</h3></div></div><p>One Agent Catalog list feeds the menu and the cards. Publishing a new agent is one new row, and it shows up for the right team.</p><a class="btn show" href="https://priceitkit.com/picker/">Pick which agents to build</a></article>
   <article class="idea reveal"><div class="top"><span class="n" style="background:var(--pk-soft);color:var(--pk-ink)" data-ico="flag"></span><div><h3>Break it → catch bad answers</h3></div></div><p>"Report a bad answer" sends real failures to a list. Turn them into test questions so the next version doesn't make the same mistake.</p><a class="btn show" href="https://priceitkit.com/testpack/">Make a test pack</a></article>
-  <article class="idea reveal"><div class="top"><span class="n" data-ico="bars"></span><div><h3>Price it → prove it earns its keep</h3></div></div><p>"Popular this week" counts real clicks per agent. Put them next to the monthly cost to see which agents pay for themselves.</p><a class="btn show" href="https://priceitkit.com/worth/">Is it worth it?</a></article>
+  <article class="idea reveal"><div class="top"><span class="n" data-ico="bars"></span><div><h3>Price it → prove it earns its keep</h3></div></div><p>"Popular this week" shows which agent pages people open most. Put those next to the monthly cost to see which agents pay for themselves.</p><a class="btn show" href="https://priceitkit.com/worth/">Is it worth it?</a></article>
  </div>
 </section>
 
 <section class="sec wrap" id="ideas" aria-labelledby="ideasH">
- <div class="head reveal"><span class="kicker">The 9 ideas</span><h2 id="ideasH">What each part does, in plain words</h2><p>Ideas 1 to 6 use the standard SharePoint mega menu, so there's no code. Ideas 7 to 9 need a small custom header (SPFx) that a SharePoint admin installs once. It needs admin permission to install.</p></div>
+ <div class="head reveal"><span class="kicker">The 9 ideas</span><h2 id="ideasH">What each part does, in plain words</h2><p>All 9 use standard SharePoint: the mega menu, two lists and three everyday web parts. Nothing to install, no code, and no admin needed.</p></div>
  <div class="ideas" id="ideaGrid"></div>
 </section>
 
 <section class="sec wrap" aria-labelledby="howH">
- <div class="head reveal"><span class="kicker">How it's built</span><h2 id="howH">Four Microsoft 365 pieces, no servers</h2><p>Everything lives in your own tenant. One list drives the menu and the cards, so adding an agent is one new row.</p></div>
+ <div class="head reveal"><span class="kicker">How it's built</span><h2 id="howH">Four standard SharePoint pieces. Nothing to install.</h2><p>Everything lives in a site you already own. One list drives the cards, so adding an agent is one new row.</p></div>
  <div class="flow reveal">
   <div class="wire"></div><div class="pulse"></div>
   <div class="step"><div class="ic" data-ico="list"></div><b>Agent Catalog list</b><small>One row per agent: name, link, icon, team</small></div>
   <div class="step"><div class="ic" data-ico="menu"></div><b>Mega menu</b><small>Hub navigation with audience targeting</small></div>
-  <div class="step"><div class="ic" data-ico="cards"></div><b>SPFx header</b><small>Agent cards, Ask Copilot box, click logging</small></div>
-  <div class="step"><div class="ic" data-ico="flow"></div><b>Power Automate</b><small>Weekly flow counts clicks for "Popular"</small></div>
+  <div class="step"><div class="ic" data-ico="cards"></div><b>Home page</b><small>List web part as cards, a Button, Highlighted content</small></div>
+  <div class="step"><div class="ic" data-ico="bars"></div><b>Page views</b><small>SharePoint counts visits to each agent page for "Popular"</small></div>
  </div>
 </section>
 
 <section class="sec wrap faq" aria-labelledby="faqH">
  <div class="head reveal"><h2 id="faqH">Questions people ask</h2></div>
- <details><summary>Who is this for?</summary><p>Copilot Studio agent builders and the architects who have to defend them. You've built the agent. This is how people find it, use it, and how you show the numbers.</p></details>
+ <details><summary>Who is this for?</summary><p>Copilot Studio agent builders and the architects who have to defend them. You've built the agent. This is how people find it and use it, and how you show the numbers.</p></details>
  <details><summary>Do my people need a Copilot licence?</summary><p>The menu works for everyone. Agents built in Copilot Studio can be used by people without the paid Microsoft 365 Copilot licence, but they may use Copilot Credits. Check the cost of each agent with <a href="https://priceitkit.com/agent/">Agent Bill</a> before you put it in the menu.</p></details>
  <details><summary>Does audience targeting hide things for real?</summary><p>No. It only tidies the menu so each team sees what's useful to them. Anyone who has the link can still open a page. Use SharePoint permissions if something must stay private.</p></details>
- <details><summary>Can I do this without an admin?</summary><p>Ideas 1 to 6, yes, if you own the site. Ideas 7 to 9 use a custom header package, which needs special permissions: a SharePoint admin must upload and approve it in the app catalog, and people need "Add items" on the Agent Clicks list for their clicks to count. It asks for no extra Microsoft Graph or API permissions.</p></details>
+ <details><summary>Do I need an admin or a security review?</summary><p>No. Copilot Hub is settings and content in a site you own: two lists, the mega menu and three standard web parts. There's no app, package or code to install, so there is nothing new for your security team to approve. To undo it, delete the page and the list.</p></details>
  <details><summary>Is this made by Microsoft?</summary><p>No. It's a free community build by Paras Dodhia, using standard Microsoft 365 features. Microsoft's own pages are the final word on features and prices.</p></details>
 </section>
 
 <section class="sec wrap end" aria-labelledby="endH">
  <h2 id="endH" class="reveal">Ship your agents to the people <span class="pk-grad">who need them.</span></h2>
- <p class="muted reveal" style="max-width:56ch;margin:8px auto 0">Get the step-by-step guide and the source code for the custom header (a ready-to-install .sppkg). It's free and you don't need to sign up.</p>
+ <p class="muted reveal" style="max-width:56ch;margin:8px auto 0">Get the step-by-step guide and the card design. It's free, there's nothing to install and you don't need to sign up.</p>
  <div class="cta"><a class="btn pri" href="https://github.com/mindlabco/copilot-hub">Get the guide and code</a><a class="btn" href="https://priceitkit.com/agent/">Price an agent first</a><a class="btn" href="https://priceitkit.com/picker/">Pick your first agents</a></div>
 </section>
 

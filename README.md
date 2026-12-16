@@ -14,14 +14,18 @@ Part of [Price It Kit](https://priceitkit.com) by Paras Dodhia.
 | 4 | Prompt of the week | No code |
 | 5 | Ask this site (the built-in SharePoint site agent) | No code |
 | 6 | Copilot help column (do I have Copilot, free vs paid, report a bad answer, request an agent) | No code |
-| 7 | Visual agent cards | SPFx header |
-| 8 | Ask Copilot box | SPFx header |
-| 9 | Popular this week (click log + weekly Power Automate flow) | SPFx header |
+| 7 | Visual agent cards (List web part, gallery view + card design JSON) | No code |
+| 8 | Ask Copilot button (Button web part) | No code |
+| 9 | Popular this week (Highlighted content, sorted by Most viewed) | No code |
+
+Nothing to install: everything is standard SharePoint that a site owner can set up. No app, package, code or admin approval.
 
 ## Files
 - `index.html`: the page (built from `_body.html`, `_nav.html` and `_foot.html`)
 - `hub.css`, `hub.js`: the demo, the tour and the explainer animations
 - `nav.css`, `tool.css`, `site.js`, `share.js`, `fonts/`: shared Price It Kit look and behaviour
+- `agent-cards-view.json`: the card design for the Agent Catalog gallery view
+- `Copilot Hub Setup Guide.docx`: step-by-step guide
 - `og.png`: the share image
 - `CNAME`: the domain name
 

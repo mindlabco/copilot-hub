@@ -84,7 +84,7 @@ function popular(){
 function openAgent(id){
  var a=AG.find(function(x){return x.id===id});if(!a)return;
  clicks[id]++;popular();
- say('Opening '+a.n,'In your intranet this opens the agent in Microsoft 365 Copilot or Teams. The click is also logged so "Popular this week" stays current.');
+ say('Opening '+a.n,'In your intranet this opens the agent\'s page. SharePoint counts the visit, which keeps "Popular this week" current.');
 }
 
 /* ---------- audience ---------- */
@@ -112,7 +112,7 @@ var mon=new Date();mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
 $('#potwWeek').textContent='Week of '+mon.toLocaleDateString('en-CA',{month:'long',day:'numeric'});
 $('#potwText').textContent=POTW[wk];
 $('#promptList').innerHTML=Object.keys(PROMPTS).map(function(k){var t={email:'Reply to a tricky email',who:'Find who knows about…',meet:'Summarize a meeting',doc:'Summarize a long document',week:'Plan my week'}[k];return '<button type="button" class="lk" data-prompt="'+k+'"><span class="ai" style="background:#7fe0aa">'+svg('spark')+'</span><span><b>'+esc(t)+'</b><small>'+esc(PROMPTS[k].slice(0,58))+'…</small></span></button>'}).join('');
-function copy(t,h){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){say(h||'Prompt copied','Paste it into Copilot. In your intranet it can open Copilot for you.')},function(){say('Here is the prompt',t)})}
+function copy(t,h,b){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){say(h||'Prompt copied',b||'Paste it into Copilot. In your intranet it can open Copilot for you.')},function(){say('Couldn\'t copy',b?'Use the JSON file link instead.':t)})}
 $('#potwCopy').addEventListener('click',function(){copy(POTW[wk],'Prompt of the week copied')});
 
 /* ---------- Copilot help ---------- */
@@ -125,11 +125,10 @@ $('#intra').addEventListener('click',function(e){
  if(b.hasAttribute('data-agent'))openAgent(b.getAttribute('data-agent'));
  else if(b.hasAttribute('data-prompt'))copy(PROMPTS[b.getAttribute('data-prompt')]);
  else if(b.hasAttribute('data-help')){var h=HS[b.getAttribute('data-help')];say(h[0],h[1])}
- else say('See all agents','Opens the Agent Catalog: one SharePoint list that feeds this menu and the cards below.');
+ else say('See all agents','Opens the Agent Catalog: one SharePoint list that feeds the cards below.');
 });
 $('#askSite').addEventListener('click',function(){say('Ask this site','Opens the SharePoint agent that comes with every site. It answers only from this site\'s pages and files.')});
-$('#askForm').addEventListener('submit',function(e){e.preventDefault();var q=$('#askIn').value.trim();if(!q){$('#askIn').focus();return}
- copy(q,'Your question is copied');setTimeout(function(){say('Ask Copilot','In your intranet this opens Microsoft 365 Copilot with your question. Here, it\'s copied so you can paste it.')},1500)});
+$('#askBtn').addEventListener('click',function(){say('Ask Copilot','In your intranet this button opens Microsoft 365 Copilot. It\'s the standard Button web part.')});
 
 /* ---------- mega menu open/close ---------- */
 var tnav=$('#tnav');
@@ -147,9 +146,9 @@ var IDEAS=[
  {t:'Prompt of the week',k:'nc',i:'spark',sel:'#b-prompts',open:'#b-prompts',what:'One spot in the menu that points to a new, tried-and-tested prompt every week.',why:'A small weekly habit builds Copilot skills, and it gives people a reason to come back.',how:['Make a "Prompts" list with a "This week" yes/no column','Link the menu to a page that shows this week\'s prompt','Change the prompt each Monday, or let a flow pick one'],vis:'potw'},
  {t:'Ask this site',k:'nc',i:'chat',sel:'#askSite',what:'A link to the agent SharePoint already gives every site. It answers only from that site\'s pages and files.',why:'It\'s free to set up and it keeps answers on-topic.',how:['Open the site and choose "Ask this site" (the site agent)','Copy its link','Add it to the menu or the site header'],vis:'ask'},
  {t:'Copilot help column',k:'nc',i:'help',sel:'#b-help',open:'#b-help',what:'"Do I have Copilot?", "Free vs paid", "Report a bad answer" and "Request a new agent", all in one place.',why:'It answers the common questions before they turn into help desk tickets.',how:['Make two short pages and two forms (SharePoint lists)','Add a "Copilot help" heading to the menu','Link each page and form under it'],vis:'help'},
- {t:'Visual agent cards',k:'sp',i:'cards',sel:'#cards',what:'Agent cards with an icon, one line and a "Try it" button, right under the menu on every page.',why:'Pictures get clicked more than plain text links.',how:['Install the free SPFx header from the GitHub repo','Point it at your Agent Catalog list','Add an icon and colour to each row'],vis:'cards'},
- {t:'Ask Copilot box',k:'sp',i:'search',sel:'#askForm',what:'A search-style box in the header. People type a question and it goes to Microsoft 365 Copilot.',why:'It looks like search, which people already know how to use.',how:['Turn on the box in the SPFx header settings','Choose where it sends people (Copilot Chat or an agent)','Add a few example questions as placeholder text'],vis:'type'},
- {t:'Popular this week',k:'sp',i:'bars',sel:'#pop',what:'A short ranked list of the agents people clicked most in the last 7 days.',why:'Seeing what others use builds trust and spreads good agents.',how:['The SPFx header logs each click to a list','A weekly Power Automate flow adds up the clicks','The header shows the top 5'],vis:'bars'}
+ {t:'Visual agent cards',k:'nc',i:'cards',sel:'#cards',what:'Agent cards with an icon, one line and a "Try it" button on your home page. It\'s the standard List web part, shown as a gallery.',why:'Pictures get clicked more than plain text links.',how:['Add a List web part on your home page and pick Agent Catalog','Switch the list to Gallery view','Format current view → Advanced mode → paste the card design'],vis:'cards'},
+ {t:'Ask Copilot button',k:'nc',i:'search',sel:'#askForm',what:'A big "Ask Copilot" button on the home page that opens Microsoft 365 Copilot, next to a tip about the site\'s own Copilot button.',why:'One obvious place to start, with no searching.',how:['Add a Button web part','Label it "Ask Copilot"','Link it to m365.cloud.microsoft/chat (or to your own agent)'],vis:'type'},
+ {t:'Popular this week',k:'nc',i:'bars',sel:'#pop',what:'The agent pages people opened most. Each agent has its own page, so SharePoint counts the visits for you.',why:'Seeing what others use builds trust and spreads good agents. No names are stored.',how:['Give each agent a short page and link the card to it','Add a Highlighted content web part: Source "This site", Type "Pages"','Sort by "Most viewed", Compact layout, 5 items'],vis:'bars'}
 ];
 function visHTML(v){
  var o='#ff8a3d',g='#3cc47d';
@@ -165,7 +164,7 @@ function visHTML(v){
   case'bars':return '<div class="v-row grow" style="top:16px;background:'+o+'"></div><div class="v-row grow" style="top:40px;width:60%;right:auto;background:#f6a35c;animation-delay:.3s"></div><div class="v-row grow" style="top:64px;width:40%;right:auto;background:'+g+';animation-delay:.6s"></div>';
  }return '';
 }
-$('#ideaGrid').innerHTML=IDEAS.map(function(d,n){return '<article class="idea reveal'+(d.k==='sp'?' sp':'')+'"><div class="top"><span class="n">'+(n+1)+'</span><div><h3>'+esc(d.t)+'</h3><span class="tag2 '+d.k+'">'+(d.k==='nc'?'No code':'Needs SPFx')+'</span></div></div><div class="vis" aria-hidden="true">'+visHTML(d.vis)+'</div><p>'+esc(d.what)+'</p><p class="why"><b>Why:</b> '+esc(d.why)+'</p><button class="btn show" type="button" data-step="'+n+'">Show me in the demo</button></article>'}).join('');
+$('#ideaGrid').innerHTML=IDEAS.map(function(d,n){return '<article class="idea reveal'+(d.k==='sp'?' sp':'')+'"><div class="top"><span class="n">'+(n+1)+'</span><div><h3>'+esc(d.t)+'</h3><span class="tag2 '+d.k+'">'+'Nothing to install'+'</span></div></div><div class="vis" aria-hidden="true">'+visHTML(d.vis)+'</div><p>'+esc(d.what)+'</p><p class="why"><b>Why:</b> '+esc(d.why)+'</p><button class="btn show" type="button" data-step="'+n+'">Show me in the demo</button></article>'}).join('');
 
 /* ---------- numbered badges ---------- */
 var intra=$('#intra'),badges=[],T=$('#tour'),cur=-1;document.body.appendChild(T);document.body.appendChild(toast);
@@ -186,7 +185,7 @@ function tour(n){
  $$('.spot').forEach(function(e){e.classList.remove('spot')});
  if(d.open)openMenu($(d.open),true);else closeAll();
  var t=$(d.sel);if(t){t.classList.add('spot');var r=t.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight*(innerWidth<760?.5:.75))scrollTo({top:scrollY+r.top-(innerWidth<760?90:140),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
- $('#tourN').textContent='Idea '+(n+1)+' of 9 · '+(d.k==='nc'?'No code':'Needs SPFx');
+ $('#tourN').textContent='Idea '+(n+1)+' of 9 · Nothing to install';
  $$('#tourDots i').forEach(function(i,k){i.classList.toggle('on',k<=n)});
  $('#tourH').innerHTML='<span class="ic">'+svg(d.i)+'</span>'+esc(d.t);
  $('#tourWhat').textContent=d.what+' '+d.why;
@@ -237,6 +236,7 @@ $('#mkAdd').addEventListener('click',function(){rows.push({n:'',d:'',u:'',t:'Eve
 $('#mkEx').addEventListener('click',function(){rows=EX.map(function(x){return Object.assign({},x)});drawRows();apply();say('Example loaded','Change any name or link and watch the demo update.')});
 $('#mkShow').addEventListener('click',function(){apply();$('#demo').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setTimeout(function(){openMenu($('#b-agents'),true)},500)});
 function csvCell(s){s=String(s==null?'':s);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+$('#mkJson').addEventListener('click',function(){fetch('/agent-cards-view.json').then(function(r){return r.text()}).then(function(t){copy(t,'Card design copied','In your list: Gallery view → Format current view → Advanced mode → paste → Save.')}).catch(function(){say('Couldn\'t copy','Use the JSON file link instead.')})});
 $('#mkCsv').addEventListener('click',function(){
  var list=(rows.length?rows:EX).filter(function(r){return r.n.trim()});
  var out=[['Title','Description','AgentUrl','Icon','Category','Audience','SortOrder']].concat(list.map(function(r,k){return [r.n,r.d,r.u,r.i,r.t,r.t==='Everyone'?'Everyone':r.t,k+1]}));
@@ -245,14 +245,16 @@ $('#mkCsv').addEventListener('click',function(){
  say('Agent Catalog downloaded','Next: in SharePoint, New → List → From CSV, and name it "Agent Catalog".');
 });
 var STEPS=[
- ['Pick your site','Use a communication site, ideally your hub site, so the menu shows on every joined site.'],
+ ['Pick your site','Use a communication site, ideally your hub site, so the menu shows on every joined site. You only need to be a site owner.'],
  ['Turn on the mega menu','Settings (gear) → Change the look → Navigation → Mega menu → Save.'],
  ['Import your Agent Catalog','Site home → New → List → From CSV → upload "Agent Catalog.csv" → name it exactly <b>Agent Catalog</b>.'],
- ['Add an "Agent Clicks" list','New → List → Blank list → name it <b>Agent Clicks</b> → add a single line of text column named <b>AgentTitle</b>. If read-only visitors should be counted too, give them "Add items" on this list only.'],
+ ['Give each agent a page','New → Page. One short page per agent: what it does, who it\'s for, and a link that opens it. Put that page\'s address in the agent\'s AgentUrl.'],
  ['Build the menu','Edit navigation → add 4 headings: Agents, I want to…, Prompts, Copilot help. Under each, add your links (use the demo above as your guide).'],
  ['Show each team its own agents','Settings → Navigation → turn on audience targeting, then pick a Microsoft 365 group on each team link.'],
- ['Add the header (needs a SharePoint admin)','<b>Needs special permissions.</b> A SharePoint admin uploads the .sppkg to the app catalog and chooses "Enable this app". A site owner then adds it to your site with one PnP PowerShell line:<code>Add-PnPCustomAction -Name CopilotHubHeader -Title CopilotHubHeader -Location ClientSideExtension.ApplicationCustomizer -ClientSideComponentId 17035349-5fb3-4cae-84f7-bddf2673f6c8 -ClientSideComponentProperties \'{"maxCards":4}\' -Scope Web</code>'],
- ['Check the numbers after a week','"Popular this week" fills up as people click. Put the top agents next to their cost on priceitkit.com/worth.']
+ ['Make the agent cards','On your home page add a <b>List</b> web part → pick Agent Catalog. Open the list → switch to <b>Gallery</b> view → Format current view → Advanced mode → paste the card design → Save.'],
+ ['Add the Ask Copilot button','Add a <b>Button</b> web part. Label: Ask Copilot. Link: https://m365.cloud.microsoft/chat'],
+ ['Add Popular this week','Add a <b>Highlighted content</b> web part. Source: This site. Type: Pages. Sort by: Most viewed. Layout: Compact. Show 5 items.'],
+ ['Check the numbers after a week','Popular this week fills up as people open agent pages. Put the top agents next to their cost on priceitkit.com/worth.']
 ];
 var done=store.get('done')||[];
 $('#mkList').innerHTML=STEPS.map(function(s,k){return '<li'+(done[k]?' class="done"':'')+'><input type="checkbox" id="st'+k+'"'+(done[k]?' checked':'')+'><label for="st'+k+'"><b>'+esc(s[0])+'</b><small>'+s[1]+'</small></label></li>'}).join('');

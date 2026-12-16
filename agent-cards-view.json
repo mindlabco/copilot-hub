@@ -1,0 +1,85 @@
+{
+ "tileProps": {
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/tile-formatting.schema.json",
+  "height": 170,
+  "width": 210,
+  "hideSelection": true,
+  "fillHorizontally": true,
+  "formatter": {
+   "elmType": "a",
+   "attributes": {
+    "href": "[$AgentUrl]",
+    "target": "_self",
+    "class": "ms-bgColor-white ms-borderColor-neutralLight"
+   },
+   "style": {
+    "display": "flex",
+    "flex-direction": "column",
+    "box-sizing": "border-box",
+    "width": "200px",
+    "height": "160px",
+    "padding": "14px",
+    "border-width": "1px",
+    "border-style": "solid",
+    "border-radius": "14px",
+    "text-decoration": "none",
+    "color": "#1b1b1f",
+    "gap": "6px"
+   },
+   "children": [
+    {
+     "elmType": "div",
+     "style": {
+      "width": "40px",
+      "height": "40px",
+      "border-radius": "12px",
+      "display": "flex",
+      "align-items": "center",
+      "justify-content": "center",
+      "background-color": "=if([$Category]=='HR','#ff8a3d',if([$Category]=='Finance','#7fe0aa',if([$Category]=='IT','#3cc47d','#f6a35c')))"
+     },
+     "children": [
+      {
+       "elmType": "span",
+       "attributes": {
+        "iconName": "=if([$Icon]=='people','People',if([$Icon]=='wrench','Repair',if([$Icon]=='book','BookAnswers',if([$Icon]=='receipt','Money',if([$Icon]=='coin','Calculator',if([$Icon]=='pen','Edit',if([$Icon]=='target','Bullseye',if([$Icon]=='rocket','Rocket',if([$Icon]=='mail','Mail',if([$Icon]=='calendar','Calendar',if([$Icon]=='search','Search','Robot')))))))))))"
+       },
+       "style": {
+        "font-size": "20px",
+        "color": "#17191f"
+       }
+      }
+     ]
+    },
+    {
+     "elmType": "div",
+     "txtContent": "[$Title]",
+     "style": {
+      "font-weight": "600",
+      "font-size": "15px"
+     }
+    },
+    {
+     "elmType": "div",
+     "txtContent": "[$Description]",
+     "style": {
+      "font-size": "12px",
+      "color": "#605e5c",
+      "overflow": "hidden",
+      "max-height": "34px"
+     }
+    },
+    {
+     "elmType": "div",
+     "txtContent": "Try it →",
+     "style": {
+      "margin-top": "auto",
+      "font-size": "13px",
+      "font-weight": "700",
+      "color": "#0f6cbd"
+     }
+    }
+   ]
+  }
+ }
+}
