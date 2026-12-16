@@ -48,12 +48,13 @@ const kids = [
   bul(['Audience targeting only tidies the menu. It does not hide or protect anything. Use SharePoint permissions if something must stay private.']),
   bul([b('To undo it: '), 'delete the home page and the lists, and remove the menu links.']),
 
-  h1('Part A: the lists and agent pages (10 minutes)'),
-  p('Make your agent list on hub.priceitkit.com first: add your agents in "Build your own", then download "Agent Catalog.csv" and the card design.'),
-  nstep(sA, ['Open your site. Use a communication site, ideally your hub site, so the menu shows on every site joined to it.']),
-  nstep(sA, ['Select ', b('New'), ', then ', b('List'), ', then ', b('From CSV'), '. Upload "Agent Catalog.csv". Name the list exactly ', b('Agent Catalog'), '.']),
-  nstep(sA, ['Give each agent a short page (', b('New'), ', then ', b('Page'), '): what it does, who it is for, and a link that opens it. Put that page\'s address in the agent\'s ', b('AgentUrl'), '. This is what makes "Popular this week" work.']),
-  nstep(sA, ['Optional: a ', b('Prompts'), ' list, plus two lists for forms: ', b('Agent Requests'), ' and ', b('Bad Answer Reports'), '.']),
+  h1('Part A: the agent list, copy and paste only (10 minutes)'),
+  p('Nothing to upload. On hub.priceitkit.com, add your agents under "Build your own", then use the copy buttons.'),
+  nstep(sA, ['Open your site (a communication site you own, ideally your hub site). Select ', b('New'), ', then ', b('List'), ', then ', b('Blank list'), '. Name it ', b('Agent Catalog'), '. If your Lists has Copilot, you can paste the Copilot prompt instead and skip step 2.']),
+  nstep(sA, ['Rename ', b('Title'), ' to ', b('Agent name'), '. Then use ', b('+ Add column'), ' to add, with these exact names: ', b('Summary'), ' (single line of text), ', b('Link'), ' (single line of text), ', b('Icon'), ' (choice: People, Tools, Book, Money, Calculator, Pen, Target, Rocket, Robot, Search, Calendar, Mail), ', b('Team'), ' (choice: Everyone, HR, Finance, Sales, IT, Other) and ', b('Position'), ' (number).']),
+  nstep(sA, ['Select ', b('Copy my agents'), ' on the site. In your list choose ', b('Edit in grid view'), ', click the first empty Agent name cell, press ', b('Ctrl+V'), ', then ', b('Exit grid view'), '.']),
+  nstep(sA, ['Give each agent a short page (', b('New'), ', then ', b('Page'), '): what it does, who it is for, and a link that opens it. Put that page\'s address in ', b('Link'), '. This is what makes "Popular this week" work.']),
+  nstep(sA, ['To keep it up to date, add an ', b('Add or edit agents'), ' link to the menu that points at this list. Owners just edit a row; the cards update on their own.']),
 
   h1('Part B: the mega menu (15 minutes)'),
   nstep(sB, ['Select the ', b('gear icon'), ' (top right), then ', b('Change the look'), ', then ', b('Navigation'), '. Choose ', b('Mega menu'), ' and select ', b('Save'), '.']),
@@ -64,7 +65,7 @@ const kids = [
   nstep(sB, ['To show each team its own agents: in the navigation settings, turn on ', b('Enable site navigation audience targeting'), '. Then edit each team link and pick a Microsoft 365 group.']),
 
   h1('Part C: the home page (10 minutes)'),
-  nstep(sC, [b('Agent cards: '), 'add a ', b('List'), ' web part and pick Agent Catalog. Open the list, switch to ', b('Gallery'), ' view, then ', b('Format current view'), ', then ', b('Advanced mode'), '. Paste the card design and select ', b('Save'), '. Back on the page, pick that gallery view in the web part.']),
+  nstep(sC, [b('Agent cards: '), 'add a ', b('List'), ' web part and pick Agent Catalog. Open the list, switch to ', b('Gallery'), ' view, then ', b('Format current view'), ', then ', b('Advanced mode'), '. Select ', b('Copy the card design'), ' on hub.priceitkit.com, paste it and select ', b('Save'), '. Sort the view by Position. Back on the page, pick that gallery view in the web part.']),
   nstep(sC, [b('Ask Copilot: '), 'add a ', b('Button'), ' web part. Label: Ask Copilot. Link: https://m365.cloud.microsoft/chat (or your own agent).']),
   nstep(sC, [b('Popular this week: '), 'add a ', b('Highlighted content'), ' web part. Source: This site. Type: Pages. Sort by: ', b('Most viewed'), '. Layout: Compact. Show 5 items.']),
   nstep(sC, ['Select ', b('Publish'), '. To make it the site\'s front page, open Site contents, then Site Pages, and choose ', b('Make homepage'), ' on it.']),
