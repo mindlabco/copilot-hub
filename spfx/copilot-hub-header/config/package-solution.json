@@ -1,0 +1,44 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "Copilot Hub header",
+    "id": "d09650de-69df-4cb0-b98f-8fdf0207dafc",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "developer": {
+      "name": "Mindlab Systems",
+      "websiteUrl": "https://hub.priceitkit.com",
+      "privacyUrl": "https://priceitkit.com/privacy/",
+      "termsOfUseUrl": "https://hub.priceitkit.com",
+      "mpnId": "Undefined-1.24.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Copilot agent cards, an Ask Copilot box and Popular this week"
+      },
+      "longDescription": {
+        "default": "Adds a small Copilot bar to the top of SharePoint pages: agent cards from the Agent Catalog list, an Ask Copilot box, and the agents people clicked most in the last 7 days."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "Application Extension - Deployment of custom action",
+        "description": "Deploys a custom action with ClientSideComponentId association",
+        "id": "4a8a2ccd-1598-4f66-9ec5-b3e318506aa9",
+        "version": "1.0.0.0",
+        "assets": {
+          "elementManifests": [
+            "elements.xml"
+          ]
+        }
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/copilot-hub-header.sppkg"
+  }
+}

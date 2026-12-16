@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+    <CustomAction
+        Title="CopilotHubHeader"
+        Location="ClientSideExtension.ApplicationCustomizer"
+        ClientSideComponentId="17035349-5fb3-4cae-84f7-bddf2673f6c8"
+        ClientSideComponentProperties="{}">
+    </CustomAction>
+</Elements>
