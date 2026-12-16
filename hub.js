@@ -77,7 +77,7 @@ function say(h,b){toast.innerHTML='<b>'+esc(h)+'</b>'+esc(b||'');toast.classList
 /* ---------- clicks + popular this week ---------- */
 var clicks={hr:42,it:57,pol:38,exp:19,bud:11,deal:24,prop:31,onb:16};
 function popular(){
- var rows=AG.filter(vis).sort(function(a,b){return clicks[b.id]-clicks[a.id]}).slice(0,5),max=Math.max.apply(null,rows.map(function(a){return clicks[a.id]}));
+ var rows=AG.filter(vis).sort(function(a,b){return clicks[b.id]-clicks[a.id]}).slice(0,5),max=Math.max.apply(null,rows.map(function(a){return clicks[a.id]}).concat([1]));
  $('#popRows').innerHTML=rows.map(function(a){return '<div class="prow"><b>'+esc(a.n)+'</b><div class="tr"><i style="width:0" data-w="'+Math.round(clicks[a.id]/max*100)+'"></i></div><span>'+clicks[a.id]+'</span></div>'}).join('');
  requestAnimationFrame(function(){requestAnimationFrame(function(){$$('#popRows i').forEach(function(i){i.style.width=i.getAttribute('data-w')+'%'})})});
 }
@@ -174,7 +174,7 @@ function placeBadges(){
  var on=$('#showNums').checked;
  var menuOpen=!!$('.mega.open'),touring=T&&T.classList.contains('on');
  IDEAS.forEach(function(d,n){var t=$(d.sel),b=badges[n];if(!t||!on||!t.offsetParent||(touring&&n!==cur)||(menuOpen&&t.closest('#spfx'))){b.style.display='none';return}
-  var r=t.getBoundingClientRect();b.style.display='block';b.style.position='absolute';b.style.left=(r.right+window.scrollX-14)+'px';b.style.top=(r.top+window.scrollY-12)+'px'});
+  var r=t.getBoundingClientRect();b.style.display='block';b.style.position='absolute';b.style.left=(Math.min(r.right-14,document.documentElement.clientWidth-30)+window.scrollX)+'px';b.style.top=(r.top+window.scrollY-12)+'px'});
 }
 $('#showNums').addEventListener('change',placeBadges);
 addEventListener('resize',placeBadges);addEventListener('load',placeBadges);setTimeout(placeBadges,300);
@@ -205,4 +205,59 @@ $('#ideaGrid').addEventListener('click',function(e){var b=e.target.closest('[dat
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});$$('.reveal').forEach(function(e){io.observe(e)})}else $$('.reveal').forEach(function(e){e.classList.add('in')});
 
 renderAgents();
+
+/* ---------- build your own menu ---------- */
+var TEAMS=[['Everyone','all'],['HR','hr'],['Finance','fin'],['Sales','sales'],['IT','all'],['Other','all']];
+var ICS=[['people','People'],['wrench','Tools'],['book','Book'],['receipt','Receipt'],['coin','Money'],['target','Target'],['pen','Pen'],['rocket','Rocket'],['chat','Chat'],['search','Search'],['calendar','Calendar'],['mail','Mail']];
+var EX=AG.map(function(a){return {n:a.n,d:a.d,u:'',t:a.t==='IT'?'IT':(a.aud.indexOf('all')>-1?'Everyone':a.t),i:a.i}});
+var store={get:function(k){try{return JSON.parse(localStorage.getItem('chub-'+k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem('chub-'+k,JSON.stringify(v))}catch(e){}}};
+var rows=store.get('rows')||[];
+function opt(list,v){return list.map(function(o){var val=o[0];return '<option value="'+esc(val)+'"'+(val===v?' selected':'')+'>'+esc(o[1]||o[0])+'</option>'}).join('')}
+function drawRows(){
+ $('#mkRows').innerHTML=rows.length?rows.map(function(r,k){return '<div class="mk-row" data-k="'+k+'">'+
+  '<div><label for="mn'+k+'">Agent name</label><input id="mn'+k+'" data-f="n" value="'+esc(r.n)+'" placeholder="e.g. HR Helper"></div>'+
+  '<div class="f-link"><label for="mu'+k+'">Link to open it</label><input id="mu'+k+'" data-f="u" value="'+esc(r.u)+'" placeholder="https://…" inputmode="url"></div>'+
+  '<div><label for="mt'+k+'">Who it\'s for</label><select id="mt'+k+'" data-f="t">'+opt(TEAMS.map(function(t){return [t[0],t[0]]}),r.t)+'</select></div>'+
+  '<div><label for="mi'+k+'">Icon</label><select id="mi'+k+'" data-f="i">'+opt(ICS,r.i)+'</select></div>'+
+  '<button class="mk-del" type="button" data-del="'+k+'" aria-label="Remove '+esc(r.n||'this agent')+'">×</button>'+
+  '<div class="wide"><label for="md'+k+'">What it does (one line)</label><input id="md'+k+'" data-f="d" value="'+esc(r.d)+'" placeholder="e.g. Leave, benefits and pay questions"></div></div>'}).join(''):'<p class="muted" style="margin:0">No agents yet. Add one, or start from the example.</p>';
+}
+function apply(){
+ store.set('rows',rows);
+ var list=rows.filter(function(r){return r.n.trim()});
+ if(!list.length)return;
+ var team={};TEAMS.forEach(function(t){team[t[0]]=t[1]});
+ AG=list.map(function(r,k){var id='u'+k;if(clicks[id]==null)clicks[id]=Math.max(3,40-k*6);return {id:id,n:r.n.trim(),d:r.d.trim()||'Opens '+r.n.trim(),i:r.i,t:r.t,aud:[team[r.t]||'all'],c:C[k%C.length]}});
+ renderAgents();placeBadges();
+}
+$('#mkRows').addEventListener('input',function(e){var f=e.target.getAttribute('data-f'),row=e.target.closest('[data-k]');if(!f||!row)return;rows[+row.getAttribute('data-k')][f]=e.target.value;apply()});
+$('#mkRows').addEventListener('change',function(e){var f=e.target.getAttribute('data-f'),row=e.target.closest('[data-k]');if(!f||!row)return;rows[+row.getAttribute('data-k')][f]=e.target.value;apply()});
+$('#mkRows').addEventListener('click',function(e){var d=e.target.closest('[data-del]');if(!d)return;rows.splice(+d.getAttribute('data-del'),1);drawRows();apply();if(!rows.length){store.set('rows',rows)}});
+$('#mkAdd').addEventListener('click',function(){rows.push({n:'',d:'',u:'',t:'Everyone',i:'chat'});drawRows();var ins=$$('#mkRows [data-f=n]');ins[ins.length-1].focus()});
+$('#mkEx').addEventListener('click',function(){rows=EX.map(function(x){return Object.assign({},x)});drawRows();apply();say('Example loaded','Change any name or link and watch the demo update.')});
+$('#mkShow').addEventListener('click',function(){apply();$('#demo').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setTimeout(function(){openMenu($('#b-agents'),true)},500)});
+function csvCell(s){s=String(s==null?'':s);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+$('#mkCsv').addEventListener('click',function(){
+ var list=(rows.length?rows:EX).filter(function(r){return r.n.trim()});
+ var out=[['Title','Description','AgentUrl','Icon','Category','Audience','SortOrder']].concat(list.map(function(r,k){return [r.n,r.d,r.u,r.i,r.t,r.t==='Everyone'?'Everyone':r.t,k+1]}));
+ var blob=new Blob(['﻿'+out.map(function(r){return r.map(csvCell).join(',')}).join('\r\n')],{type:'text/csv'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Agent Catalog.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+ say('Agent Catalog downloaded','Next: in SharePoint, New → List → From CSV, and name it "Agent Catalog".');
+});
+var STEPS=[
+ ['Pick your site','Use a communication site, ideally your hub site, so the menu shows on every joined site.'],
+ ['Turn on the mega menu','Settings (gear) → Change the look → Navigation → Mega menu → Save.'],
+ ['Import your Agent Catalog','Site home → New → List → From CSV → upload "Agent Catalog.csv" → name it exactly <b>Agent Catalog</b>.'],
+ ['Add an "Agent Clicks" list','New → List → Blank list → name it <b>Agent Clicks</b> → add a single line of text column named <b>AgentTitle</b>. If read-only visitors should be counted too, give them "Add items" on this list only.'],
+ ['Build the menu','Edit navigation → add 4 headings: Agents, I want to…, Prompts, Copilot help. Under each, add your links (use the demo above as your guide).'],
+ ['Show each team its own agents','Settings → Navigation → turn on audience targeting, then pick a Microsoft 365 group on each team link.'],
+ ['Add the header (needs a SharePoint admin)','<b>Needs special permissions.</b> A SharePoint admin uploads the .sppkg to the app catalog and chooses "Enable this app". A site owner then adds it to your site with one PnP PowerShell line:<code>Add-PnPCustomAction -Name CopilotHubHeader -Title CopilotHubHeader -Location ClientSideExtension.ApplicationCustomizer -ClientSideComponentId 17035349-5fb3-4cae-84f7-bddf2673f6c8 -ClientSideComponentProperties \'{"maxCards":4}\' -Scope Web</code>'],
+ ['Check the numbers after a week','"Popular this week" fills up as people click. Put the top agents next to their cost on priceitkit.com/worth.']
+];
+var done=store.get('done')||[];
+$('#mkList').innerHTML=STEPS.map(function(s,k){return '<li'+(done[k]?' class="done"':'')+'><input type="checkbox" id="st'+k+'"'+(done[k]?' checked':'')+'><label for="st'+k+'"><b>'+esc(s[0])+'</b><small>'+s[1]+'</small></label></li>'}).join('');
+function prog(){var n=done.filter(Boolean).length;$('#mkProg').textContent=n===STEPS.length?'All done. Your agents are one click away.':n+' of '+STEPS.length+' steps done'}
+$('#mkList').addEventListener('change',function(e){var k=+e.target.id.slice(2);done[k]=e.target.checked;e.target.closest('li').classList.toggle('done',e.target.checked);store.set('done',done);prog()});
+prog();drawRows();if(rows.length)apply();
+
 })();

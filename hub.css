@@ -114,7 +114,14 @@
 /* toast */
 .toast{position:fixed;left:clamp(10px,3vw,28px);bottom:24px;transform:translateY(30px);opacity:0;z-index:90;max-width:min(480px,92vw);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-left:5px solid #3cc47d;border-radius:14px;padding:14px 18px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6);font-size:15px;transition:transform .3s,opacity .3s;pointer-events:none}
 .toast.on{transform:none;opacity:1}
-@media (max-width:760px){.toast{bottom:auto;top:76px;left:8px;right:8px}}
+@media (max-width:760px){
+ .shead{flex-wrap:wrap;padding:14px 16px 6px}.shead .mini{margin-left:0!important;width:100%;justify-content:center}
+ .stitle{font-size:19px}
+ .tnav>button{padding:0 10px;font-size:14px}
+ .mega{left:0;right:0;padding:16px}
+ .suite .srch{display:none}
+ .demo-tools{gap:12px}
+ .seg button{padding:0 10px}.toast{bottom:auto;top:76px;left:8px;right:8px}}
 .toast b{display:block;margin-bottom:2px}
 
 /* tour card */
@@ -196,3 +203,34 @@
  .nb{width:22px;height:22px;font-size:12px;line-height:22px}
 }
 @media print{.tour,.toast,.nb{display:none!important}}
+.idea .n svg{width:22px;height:22px}
+
+/* build your own */
+.mk{display:grid;gap:14px;max-width:960px;margin:0 auto}
+.mk-step{display:flex;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px)}
+.mk-n{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:19px;background:linear-gradient(135deg,#ff8a3d,#3cc47d);color:#17191f}
+.mk-b{flex:1;min-width:0}
+.mk-b h3{font-size:21px;margin:6px 0 4px}
+.mk-b p{margin:0 0 14px}
+.mk-rows{display:grid;gap:10px;margin-bottom:12px}
+.mk-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) minmax(0,1fr) minmax(0,.9fr) 44px;gap:8px;align-items:end;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.mk-row label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.mk-row input,.mk-row select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 10px;font:15px Inter,system-ui,sans-serif}
+.mk-row .wide{grid-column:1/-2}
+.mk-del{min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;font-size:20px}
+.mk-act{display:flex;flex-wrap:wrap;gap:10px}
+.mk-list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.mk-list li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.mk-list input{width:22px;height:22px;margin-top:2px;accent-color:#3cc47d;flex:none}
+.mk-list label{cursor:pointer}
+.mk-list li.done label{opacity:.6;text-decoration:line-through}
+.mk-list code{font-size:12.5px;display:block;margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--line);overflow-x:auto;white-space:pre}
+.mk-list small{display:block;color:var(--mute);margin-top:2px}
+.mk-prog{font-weight:700;color:var(--gr-ink);margin:12px 0 0}
+@media (max-width:760px){.mk-row{grid-template-columns:1fr 1fr}.mk-row .wide{grid-column:1/-1}.mk-row .f-link{grid-column:1/-1}.mk-step{flex-direction:column;gap:10px}}
+html{overflow-x:clip}
+.mk-perm{display:flex;gap:12px;margin:0 0 14px;padding:14px 16px;border-radius:14px;background:var(--am-soft);color:var(--am-ink);border:1px solid var(--line);font-size:15px}
+.mk-perm .ic{flex:none;margin-top:2px}
+.mk-perm b{color:inherit}
+.mk-perm ul{margin:8px 0;padding-left:18px}
+.mk-perm li{margin:4px 0}
