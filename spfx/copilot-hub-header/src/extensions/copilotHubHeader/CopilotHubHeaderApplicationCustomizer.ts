@@ -56,7 +56,7 @@ const CSS: string = `
 .chh-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;color:#17191f}
 .chh-ic svg{width:18px;height:18px}
 .chh-card b{display:block;font-size:14px;font-weight:600;line-height:1.2}
-.chh-card small{display:block;font-size:12px;color:#605e5c;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.chh-card small{display:block;font-size:12px;color:#605e5c;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}\n.chh-card>span:last-child{min-width:0}\n@media (max-width:900px){.chh-pop{display:none}.chh-card{min-width:150px}}
 .chh-pop{flex:1 1 230px;border:1px solid #e1dfdd;border-radius:12px;padding:6px 12px}
 .chh-pop h4{margin:0 0 4px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#605e5c}
 .chh-pr{display:grid;grid-template-columns:minmax(0,1fr) 70px 26px;gap:8px;align-items:center;font-size:12px;margin:3px 0}
@@ -80,12 +80,24 @@ export default class CopilotHubHeaderApplicationCustomizer
   extends BaseApplicationCustomizer<ICopilotHubHeaderApplicationCustomizerProperties> {
 
   private _top: PlaceholderContent | undefined;
+  private _digest: string = '';
 
   public onInit(): Promise<void> {
     Log.info(LOG_SOURCE, 'Initialized');
     this.context.placeholderProvider.changedEvent.add(this, this._render);
     this._render();
+    this._refreshDigest();
     return Promise.resolve();
+  }
+
+  private _refreshDigest(): void {
+    fetch(`${this._web}/_api/contextinfo`, { method: 'POST', credentials: 'same-origin', headers: { Accept: 'application/json;odata=nometadata' } })
+      .then((r: Response) => r.json())
+      .then((j: { FormDigestValue?: string; FormDigestTimeoutSeconds?: number }) => {
+        this._digest = j.FormDigestValue || '';
+        window.setTimeout(() => this._refreshDigest(), Math.max(60, (j.FormDigestTimeoutSeconds || 1800) - 120) * 1000);
+      })
+      .catch(() => { /* clicks just won't be counted */ });
   }
 
   private get _web(): string {
@@ -160,7 +172,8 @@ export default class CopilotHubHeaderApplicationCustomizer
 
   private _logClick(title: string): void {
     const list: string = encodeURIComponent(this.properties.clickList || 'Agent Clicks');
-    const digest: string = (this.context.pageContext.legacyPageContext as { formDigestValue?: string }).formDigestValue || '';
+    const digest: string = this._digest;
+    if (!digest) { return; }
     fetch(`${this._web}/_api/web/lists/getbytitle('${list}')/items`, {
       method: 'POST', credentials: 'same-origin', keepalive: true,
       headers: { Accept: 'application/json;odata=nometadata', 'Content-Type': 'application/json;odata=nometadata', 'X-RequestDigest': digest },

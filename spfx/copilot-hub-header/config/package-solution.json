@@ -3,7 +3,7 @@
   "solution": {
     "name": "Copilot Hub header",
     "id": "d09650de-69df-4cb0-b98f-8fdf0207dafc",
-    "version": "1.0.0.0",
+    "version": "1.0.1.0",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "developer": {
@@ -29,7 +29,7 @@
         "title": "Application Extension - Deployment of custom action",
         "description": "Deploys a custom action with ClientSideComponentId association",
         "id": "4a8a2ccd-1598-4f66-9ec5-b3e318506aa9",
-        "version": "1.0.0.0",
+        "version": "1.0.1.0",
         "assets": {
           "elementManifests": [
             "elements.xml"
