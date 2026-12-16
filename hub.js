@@ -207,7 +207,8 @@ renderAgents();
 
 /* ---------- build your own menu ---------- */
 var TEAMS=[['Everyone','all'],['HR','hr'],['Finance','fin'],['Sales','sales'],['IT','all'],['Other','all']];
-var ICS=[['people','People'],['wrench','Tools'],['book','Book'],['receipt','Receipt'],['coin','Money'],['target','Target'],['pen','Pen'],['rocket','Rocket'],['chat','Chat'],['search','Search'],['calendar','Calendar'],['mail','Mail']];
+var ICS=[['people','People'],['wrench','Tools'],['book','Book'],['receipt','Money'],['coin','Calculator'],['target','Target'],['pen','Pen'],['rocket','Rocket'],['chat','Robot'],['search','Search'],['calendar','Calendar'],['mail','Mail']];
+var ICL={};ICS.forEach(function(x){ICL[x[0]]=x[1]});
 var EX=AG.map(function(a){return {n:a.n,d:a.d,u:'',t:a.t==='IT'?'IT':(a.aud.indexOf('all')>-1?'Everyone':a.t),i:a.i}});
 var store={get:function(k){try{return JSON.parse(localStorage.getItem('chub-'+k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem('chub-'+k,JSON.stringify(v))}catch(e){}}};
 var rows=store.get('rows')||[];
@@ -237,23 +238,30 @@ $('#mkEx').addEventListener('click',function(){rows=EX.map(function(x){return Ob
 $('#mkShow').addEventListener('click',function(){apply();$('#demo').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setTimeout(function(){openMenu($('#b-agents'),true)},500)});
 function csvCell(s){s=String(s==null?'':s);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
 $('#mkJson').addEventListener('click',function(){fetch('/agent-cards-view.json').then(function(r){return r.text()}).then(function(t){copy(t,'Card design copied','In your list: Gallery view → Format current view → Advanced mode → paste → Save.')}).catch(function(){say('Couldn\'t copy','Use the JSON file link instead.')})});
+function kitRows(){return (rows.length?rows:EX).filter(function(r){return r.n.trim()}).map(function(r,k){return [r.n.trim(),r.d.trim(),r.u.trim(),ICL[r.i]||'Robot',r.t,k+1]})}
 $('#mkCsv').addEventListener('click',function(){
- var list=(rows.length?rows:EX).filter(function(r){return r.n.trim()});
- var out=[['Title','Description','AgentUrl','Icon','Category','Audience','SortOrder']].concat(list.map(function(r,k){return [r.n,r.d,r.u,r.i,r.t,r.t==='Everyone'?'Everyone':r.t,k+1]}));
+ var out=[['Title','Summary','Link','Icon','Team','Position']].concat(kitRows());
  var blob=new Blob(['﻿'+out.map(function(r){return r.map(csvCell).join(',')}).join('\r\n')],{type:'text/csv'});
  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Agent Catalog.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
- say('Agent Catalog downloaded','Next: in SharePoint, New → List → From CSV, and name it "Agent Catalog".');
+ say('Agent Catalog downloaded','In SharePoint: New → List → From CSV, and name it "Agent Catalog".');
 });
+$('#mkRowsCopy').addEventListener('click',function(){
+ var tsv=kitRows().map(function(r){return r.map(function(x){return String(x).replace(/[\t\r\n]+/g,' ')}).join('\t')}).join('\r\n');
+ copy(tsv,'Your agents are copied','In your list: Edit in grid view → click the first empty "Agent name" cell → paste (Ctrl+V) → Exit grid view.');
+});
+var PROMPT='Create a list called "Agent Catalog". Rename the Title column to "Agent name". Add these columns: "Summary" (single line of text), "Link" (single line of text), "Icon" (choice: People, Tools, Book, Money, Calculator, Pen, Target, Rocket, Robot, Search, Calendar, Mail), "Team" (choice: Everyone, HR, Finance, Sales, IT, Other) and "Position" (number). Use the exact column names.';
+$('#mkPrompt').addEventListener('click',function(){copy(PROMPT,'Copilot prompt copied','In Microsoft Lists or SharePoint: New → List → choose Copilot (if you see it) → paste. Check the column names match.')});
+
 var STEPS=[
- ['Pick your site','Use a communication site, ideally your hub site, so the menu shows on every joined site. You only need to be a site owner.'],
- ['Turn on the mega menu','Settings (gear) → Change the look → Navigation → Mega menu → Save.'],
- ['Import your Agent Catalog','Site home → New → List → From CSV → upload "Agent Catalog.csv" → name it exactly <b>Agent Catalog</b>.'],
- ['Give each agent a page','New → Page. One short page per agent: what it does, who it\'s for, and a link that opens it. Put that page\'s address in the agent\'s AgentUrl.'],
- ['Build the menu','Edit navigation → add 4 headings: Agents, I want to…, Prompts, Copilot help. Under each, add your links (use the demo above as your guide).'],
+ ['Pick your site','A communication site you own, ideally your hub site, so the menu shows on every joined site. Site owner rights are all you need.'],
+ ['Create the Agent Catalog list','New → List → Blank list → name it <b>Agent Catalog</b>. (Or paste the Copilot prompt if your Lists has Copilot.)'],
+ ['Add 5 columns, exact names','Rename <b>Title</b> to <b>Agent name</b> (its internal name stays Title). Then + Add column: <b>Summary</b> (single line of text), <b>Link</b> (single line of text), <b>Icon</b> (choice), <b>Team</b> (choice), <b>Position</b> (number). Copy the choices from the Copilot prompt.'],
+ ['Paste your agents','Copy my agents → in the list choose <b>Edit in grid view</b> → click the first empty Agent name cell → Ctrl+V → Exit grid view.'],
+ ['Turn it into cards','Switch the list to <b>Gallery</b> view → Format current view → Advanced mode → paste the card design → Save. Sort the view by Position.'],
+ ['Give each agent a page','New → Page per agent: what it does, who it\'s for, a link that opens it. Put that page\'s address in Link. This is what makes Popular this week work.'],
+ ['Turn on the mega menu and build it','Settings → Change the look → Navigation → Mega menu. Then Edit navigation → Agents, I want to…, Prompts, Copilot help. Add an "Add or edit agents" link to the list so owners can keep it up to date.'],
  ['Show each team its own agents','Settings → Navigation → turn on audience targeting, then pick a Microsoft 365 group on each team link.'],
- ['Make the agent cards','On your home page add a <b>List</b> web part → pick Agent Catalog. Open the list → switch to <b>Gallery</b> view → Format current view → Advanced mode → paste the card design → Save.'],
- ['Add the Ask Copilot button','Add a <b>Button</b> web part. Label: Ask Copilot. Link: https://m365.cloud.microsoft/chat'],
- ['Add Popular this week','Add a <b>Highlighted content</b> web part. Source: This site. Type: Pages. Sort by: Most viewed. Layout: Compact. Show 5 items.'],
+ ['Build the home page','Add 3 web parts: <b>List</b> (Agent Catalog, Gallery view), <b>Button</b> (Ask Copilot → https://m365.cloud.microsoft/chat) and <b>Highlighted content</b> (This site, Pages, Most viewed, Compact, 5 items).'],
  ['Check the numbers after a week','Popular this week fills up as people open agent pages. Put the top agents next to their cost on priceitkit.com/worth.']
 ];
 var done=store.get('done')||[];

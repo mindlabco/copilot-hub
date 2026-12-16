@@ -8,7 +8,7 @@
   "formatter": {
    "elmType": "a",
    "attributes": {
-    "href": "[$AgentUrl]",
+    "href": "[$Link]",
     "target": "_self",
     "class": "ms-bgColor-white ms-borderColor-neutralLight"
    },
@@ -36,13 +36,13 @@
       "display": "flex",
       "align-items": "center",
       "justify-content": "center",
-      "background-color": "=if([$Category]=='HR','#ff8a3d',if([$Category]=='Finance','#7fe0aa',if([$Category]=='IT','#3cc47d','#f6a35c')))"
+      "background-color": "=if([$Team]=='HR','#ff8a3d',if([$Team]=='Finance','#7fe0aa',if([$Team]=='IT','#3cc47d',if([$Team]=='Sales','#ffb27a','#f6a35c'))))"
      },
      "children": [
       {
        "elmType": "span",
        "attributes": {
-        "iconName": "=if([$Icon]=='people','People',if([$Icon]=='wrench','Repair',if([$Icon]=='book','BookAnswers',if([$Icon]=='receipt','Money',if([$Icon]=='coin','Calculator',if([$Icon]=='pen','Edit',if([$Icon]=='target','Bullseye',if([$Icon]=='rocket','Rocket',if([$Icon]=='mail','Mail',if([$Icon]=='calendar','Calendar',if([$Icon]=='search','Search','Robot')))))))))))"
+        "iconName": "=if([$Icon]=='People','People',if([$Icon]=='Tools','Repair',if([$Icon]=='Book','BookAnswers',if([$Icon]=='Money','Money',if([$Icon]=='Calculator','Calculator',if([$Icon]=='Pen','Edit',if([$Icon]=='Target','Bullseye',if([$Icon]=='Rocket','Rocket',if([$Icon]=='Mail','Mail',if([$Icon]=='Calendar','Calendar',if([$Icon]=='Search','Search','Robot')))))))))))"
        },
        "style": {
         "font-size": "20px",
@@ -61,7 +61,7 @@
     },
     {
      "elmType": "div",
-     "txtContent": "[$Description]",
+     "txtContent": "[$Summary]",
      "style": {
       "font-size": "12px",
       "color": "#605e5c",
