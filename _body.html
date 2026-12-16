@@ -1,0 +1,96 @@
+<a class="pk-skip" href="#main">Skip to content</a>
+<header class="hero wrap" id="main">
+ <span class="eyebrow"><i></i>Free demo · SharePoint mega menu for Copilot</span>
+ <h1>Put every Copilot agent <span class="pk-grad">one click away.</span></h1>
+ <p class="lede">Most people never find the agents you build. This intranet menu fixes that. Try it below, then take the 9-step tour to see how each idea works and how to build it in your own SharePoint.</p>
+ <ul class="pk-checks"><li>9 ideas, all clickable</li><li>6 need no code</li><li>Built on a real tenant</li></ul>
+ <div class="cta"><a class="btn pri" href="#demo">Try the live menu</a><button class="btn" type="button" id="startTour">Take the 9-step tour</button></div>
+ <div class="art" aria-hidden="true">
+  <div class="bar"><b>Contoso Hub</b><span>Agents</span><span>I want to…</span><span>Prompts</span><span>Copilot help</span></div>
+  <div class="drop">
+   <div class="chip"><i style="background:#ff8a3d" data-ico="people"></i>HR Helper</div>
+   <div class="chip"><i style="background:#3cc47d" data-ico="wrench"></i>IT Fix-It</div>
+   <div class="chip"><i style="background:#f6a35c" data-ico="book"></i>Policy Finder</div>
+   <div class="chip"><i style="background:#7fe0aa" data-ico="receipt"></i>Expense Checker</div>
+   <div class="chip"><i style="background:#ffb27a" data-ico="pen"></i>Proposal Writer</div>
+   <div class="chip"><i style="background:#3cc47d" data-ico="chat"></i>Ask this site</div>
+  </div>
+ </div>
+</header>
+
+<section class="sec wrap" id="demo" aria-labelledby="demoH">
+ <div class="head reveal"><span class="kicker">Live demo</span><h2 id="demoH">Click around a pretend intranet</h2><p>This is a copy of the menu we built on a real SharePoint site. Open each menu, switch who you are, and click any agent. Nothing here signs you in or sends anything anywhere.</p></div>
+ <div class="demo-tools">
+  <div><span class="seg-l" id="viewL">View as</span><span class="seg" role="group" aria-labelledby="viewL" id="viewAs">
+   <button type="button" data-aud="all" aria-pressed="true">Everyone</button><button type="button" data-aud="fin" aria-pressed="false">Finance</button><button type="button" data-aud="sales" aria-pressed="false">Sales</button><button type="button" data-aud="hr" aria-pressed="false">HR</button></span></div>
+  <label class="tog"><input type="checkbox" id="showNums" checked> Show the 9 ideas</label>
+ </div>
+
+ <div class="intra badges" id="intra">
+  <div class="suite" aria-hidden="true"><span class="waffle"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>SharePoint<span class="srch">Search this site</span><span class="me">PD</span></div>
+  <div class="shead">
+   <div class="slogo" aria-hidden="true">C</div>
+   <div class="stitle">Contoso Hub<small>Copilot agents, prompts and help for every team</small></div>
+   <button class="mini" type="button" id="askSite" style="margin-left:auto"><span class="ic" data-ico="chat"></span>Ask this site</button>
+  </div>
+  <nav class="tnav" aria-label="Contoso Hub menu" id="tnav">
+   <button type="button" aria-expanded="false" aria-controls="m-agents" id="b-agents">Agents</button>
+   <button type="button" aria-expanded="false" aria-controls="m-want" id="b-want">I want to…</button>
+   <button type="button" aria-expanded="false" aria-controls="m-prompts" id="b-prompts">Prompts</button>
+   <button type="button" aria-expanded="false" aria-controls="m-help" id="b-help">Copilot help</button>
+   <div class="mega" id="m-agents" role="region" aria-label="Agents"><div class="cols" id="agentCols"></div></div>
+   <div class="mega" id="m-want" role="region" aria-label="I want to"><div class="cols" id="wantCols"></div></div>
+   <div class="mega" id="m-prompts" role="region" aria-label="Prompts"><div class="cols">
+    <div class="col" id="potwCol"><h4>Prompt of the week</h4><div class="potw"><small style="font-weight:700;color:var(--i-mute)" id="potwWeek"></small><q id="potwText"></q><button class="mini" type="button" id="potwCopy"><span class="ic" data-ico="copy"></span>Copy prompt</button></div></div>
+    <div class="col"><h4>Prompt library</h4><div id="promptList"></div></div>
+   </div></div>
+   <div class="mega" id="m-help" role="region" aria-label="Copilot help"><div class="cols" id="helpCols"></div></div>
+  </nav>
+  <div class="spfx" id="spfx">
+   <p class="sec-l">Custom header (SPFx)</p>
+   <form class="ask" id="askForm"><span class="spark" data-ico="spark"></span><label class="sr" for="askIn" style="position:absolute;left:-9999px">Ask Copilot</label><input id="askIn" placeholder="Ask Copilot anything… e.g. summarize the travel policy" autocomplete="off"><button type="submit">Ask Copilot</button></form>
+   <div><div class="cards" id="cards"></div></div>
+   <div class="pop" id="pop"><h4>Popular this week <small>clicks in the last 7 days</small></h4><div id="popRows"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec wrap" id="ideas" aria-labelledby="ideasH">
+ <div class="head reveal"><span class="kicker">The 9 ideas</span><h2 id="ideasH">What each part does, in plain words</h2><p>Ideas 1 to 6 use the standard SharePoint mega menu, so there's no code. Ideas 7 to 9 need a small custom header (SPFx) that an admin installs once.</p></div>
+ <div class="ideas" id="ideaGrid"></div>
+</section>
+
+<section class="sec wrap" aria-labelledby="howH">
+ <div class="head reveal"><span class="kicker">How it's built</span><h2 id="howH">Four Microsoft 365 pieces, no servers</h2><p>Everything lives in your own tenant. One list drives the menu and the cards, so adding an agent is one new row.</p></div>
+ <div class="flow reveal">
+  <div class="wire"></div><div class="pulse"></div>
+  <div class="step"><div class="ic" data-ico="list"></div><b>Agent Catalog list</b><small>One row per agent: name, link, icon, team</small></div>
+  <div class="step"><div class="ic" data-ico="menu"></div><b>Mega menu</b><small>Hub navigation with audience targeting</small></div>
+  <div class="step"><div class="ic" data-ico="cards"></div><b>SPFx header</b><small>Agent cards, Ask Copilot box, click logging</small></div>
+  <div class="step"><div class="ic" data-ico="flow"></div><b>Power Automate</b><small>Weekly flow counts clicks for "Popular"</small></div>
+ </div>
+</section>
+
+<section class="sec wrap faq" aria-labelledby="faqH">
+ <div class="head reveal"><h2 id="faqH">Questions people ask</h2></div>
+ <details><summary>Do my people need a Copilot licence?</summary><p>The menu works for everyone. Agents built in Copilot Studio can be used by people without the paid Microsoft 365 Copilot licence, but they may use Copilot Credits. Check the cost of each agent with <a href="https://priceitkit.com/agent/">Agent Bill</a> before you put it in the menu.</p></details>
+ <details><summary>Does audience targeting hide things for real?</summary><p>No. It only tidies the menu so each team sees what's useful to them. Anyone who has the link can still open a page. Use SharePoint permissions if something must stay private.</p></details>
+ <details><summary>Can I do this without an admin?</summary><p>Ideas 1 to 6, yes, if you own the site. Ideas 7 to 9 need a SharePoint admin to add the custom header to the app catalog once.</p></details>
+ <details><summary>Is this made by Microsoft?</summary><p>No. It's a free community build by Paras Dodhia, using standard Microsoft 365 features. Microsoft's own pages are the final word on features and prices.</p></details>
+</section>
+
+<section class="sec wrap end" aria-labelledby="endH">
+ <h2 id="endH" class="reveal">Build it in your own <span class="pk-grad">SharePoint.</span></h2>
+ <p class="muted reveal" style="max-width:56ch;margin:8px auto 0">Get the step-by-step guide and the source code for the custom header. It's free and you don't need to sign up.</p>
+ <div class="cta"><a class="btn pri" href="https://github.com/mindlabco/copilot-hub">Get the guide and code</a><a class="btn" href="https://priceitkit.com/agent/">Price an agent first</a><a class="btn" href="https://priceitkit.com/picker/">Pick your first agents</a></div>
+</section>
+
+<div class="tour" id="tour" role="dialog" aria-modal="false" aria-labelledby="tourH">
+ <button class="x" type="button" id="tourX" aria-label="Close the tour">×</button>
+ <div class="tn"><span id="tourN"></span><span class="dots" id="tourDots"></span></div>
+ <h3 id="tourH"></h3>
+ <p id="tourWhat"></p>
+ <ol class="how" id="tourHow"></ol>
+ <div class="tb"><button class="btn" type="button" id="tourBack">Back</button><button class="btn pri" type="button" id="tourNext">Next</button></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
