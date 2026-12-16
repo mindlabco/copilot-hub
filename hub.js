@@ -84,7 +84,7 @@ function popular(){
 function openAgent(id){
  var a=AG.find(function(x){return x.id===id});if(!a)return;
  clicks[id]++;popular();
- say('Opening '+a.n,'In your intranet this opens the agent\'s page. SharePoint counts the visit, which keeps "Popular this week" current.');
+ say('Opening '+a.n,'In your intranet this opens the agent\'s "About this agent" card: owner, sources, limits and an Open button. SharePoint counts the visit for Popular this week.');
 }
 
 /* ---------- audience ---------- */
@@ -258,7 +258,7 @@ var STEPS=[
  ['Add 5 columns, exact names','Rename <b>Title</b> to <b>Agent name</b> (its internal name stays Title). Then + Add column: <b>Summary</b> (single line of text), <b>Link</b> (single line of text), <b>Icon</b> (choice), <b>Team</b> (choice), <b>Position</b> (number). Copy the choices from the Copilot prompt.'],
  ['Paste your agents','Copy my agents → in the list choose <b>Edit in grid view</b> → click the first empty Agent name cell → Ctrl+V → Exit grid view.'],
  ['Turn it into cards','Switch the list to <b>Gallery</b> view → Format current view → Advanced mode → paste the card design → Save. Sort the view by Position.'],
- ['Give each agent a page','New → Page per agent: what it does, who it\'s for, a link that opens it. Put that page\'s address in Link. This is what makes Popular this week work.'],
+ ['Give each agent an About this agent page','Make the card free at <a href="https://priceitkit.com/agent-card/">priceitkit.com/agent-card</a> (owner, sources, what it won\'t do, last checked). Then New → Page, paste the card and add a Button that opens the agent. Put the page\'s address in Link. This also makes Popular this week work.'],
  ['Turn on the mega menu and build it','Settings → Change the look → Navigation → Mega menu. Then Edit navigation → Agents, I want to…, Prompts, Copilot help. Add an "Add or edit agents" link to the list so owners can keep it up to date.'],
  ['Show each team its own agents','Settings → Navigation → turn on audience targeting, then pick a Microsoft 365 group on each team link.'],
  ['Build the home page','Add 3 web parts: <b>List</b> (Agent Catalog, Gallery view), <b>Button</b> (Ask Copilot → https://m365.cloud.microsoft/chat) and <b>Highlighted content</b> (This site, Pages, Most viewed, Compact, 5 items).'],

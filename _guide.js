@@ -23,7 +23,7 @@ refs.push({ reference: 'bul', levels: [{ level: 0, format: LevelFormat.BULLET, t
 const sA = steps(), sB = steps(), sC = steps(), sD = steps();
 const kids = [
   new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun('Copilot Hub: set-up guide')] }),
-  p([new TextRun({ text: 'You built the agent. Now get it used. A SharePoint mega menu that puts every Copilot agent one click away, and shows which ones people use.', font: F, size: 24, color: '5D6372' })], { spacing: { after: 240 } }),
+  p([new TextRun({ text: 'Ship it: the bonus step after Build it, Break it, Price it. Put every Copilot agent one click away in SharePoint, give each one an About this agent card, and see which ones people use.', font: F, size: 24, color: '5D6372' })], { spacing: { after: 240 } }),
   p(['Live demo: ', new ExternalHyperlink({ link: 'https://hub.priceitkit.com', children: [new TextRun({ text: 'hub.priceitkit.com', style: 'Hyperlink', font: F, size: 22 })] }), '   Source code: ', new ExternalHyperlink({ link: 'https://github.com/mindlabco/copilot-hub', children: [new TextRun({ text: 'github.com/mindlabco/copilot-hub', style: 'Hyperlink', font: F, size: 22 })] })]),
 
   h1('What you get'),
@@ -53,7 +53,7 @@ const kids = [
   nstep(sA, ['Open your site (a communication site you own, ideally your hub site). Select ', b('New'), ', then ', b('List'), ', then ', b('Blank list'), '. Name it ', b('Agent Catalog'), '. If your Lists has Copilot, you can paste the Copilot prompt instead and skip step 2.']),
   nstep(sA, ['Rename ', b('Title'), ' to ', b('Agent name'), '. Then use ', b('+ Add column'), ' to add, with these exact names: ', b('Summary'), ' (single line of text), ', b('Link'), ' (single line of text), ', b('Icon'), ' (choice: People, Tools, Book, Money, Calculator, Pen, Target, Rocket, Robot, Search, Calendar, Mail), ', b('Team'), ' (choice: Everyone, HR, Finance, Sales, IT, Other) and ', b('Position'), ' (number).']),
   nstep(sA, ['Select ', b('Copy my agents'), ' on the site. In your list choose ', b('Edit in grid view'), ', click the first empty Agent name cell, press ', b('Ctrl+V'), ', then ', b('Exit grid view'), '.']),
-  nstep(sA, ['Give each agent a short page (', b('New'), ', then ', b('Page'), '): what it does, who it is for, and a link that opens it. Put that page\'s address in ', b('Link'), '. This is what makes "Popular this week" work.']),
+  nstep(sA, ['Give each agent an ', b('About this agent'), ' page. Make the card free at priceitkit.com/agent-card (owner, what it uses to answer, what it won\'t do, risk level, last checked). Then ', b('New'), ', then ', b('Page'), ': paste the card and add a Button that opens the agent. Put the page\'s address in ', b('Link'), '. This is what lets people trust the agent, and what makes "Popular this week" work.']),
   nstep(sA, ['To keep it up to date, add an ', b('Add or edit agents'), ' link to the menu that points at this list. Owners just edit a row; the cards update on their own.']),
 
   h1('Part B: the mega menu (15 minutes)'),
