@@ -160,10 +160,12 @@ export default class CopilotHubHeaderApplicationCustomizer
       box.innerHTML = d.value.map((a: IAgent, i: number) =>
         `<a class="chh-card" href="${esc(a.AgentUrl)}" data-agent="${esc(a.Title)}"><span class="chh-ic" style="background:${COLOURS[i % COLOURS.length]}">${svg(a.Icon)}</span><span><b>${esc(a.Title)}</b><small>${esc(a.Description)}</small></span></a>`
       ).join('') || '<span class="chh-note">No agents yet. Add rows to the Agent Catalog list.</span>';
-      box.addEventListener('click', (e: Event) => {
-        const a = (e.target as HTMLElement).closest('[data-agent]');
-        if (a) { this._logClick(a.getAttribute('data-agent') || ''); }
-      });
+      // SharePoint's page router grabs link clicks early, so listen on window in the capture phase.
+      window.addEventListener('click', (e: Event) => {
+        const t = e.target as HTMLElement;
+        const a = t && t.closest ? t.closest('.chh-card[data-agent]') : null;
+        if (a && box.contains(a)) { this._logClick(a.getAttribute('data-agent') || ''); }
+      }, true);
     } catch (e) {
       box.innerHTML = '<span class="chh-note">Agents could not be loaded.</span>';
       throw e;
